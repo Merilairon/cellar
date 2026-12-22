@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio';
+import { parseDocument } from 'htmlparser2';
 import type { ExtractResult } from './extract-jsonld';
 
 // Pure: html string in, Recipe-node-shaped object out (what normalizeRecipe accepts). No
@@ -256,10 +256,10 @@ export function extractMicrodataRecipe(html: string): ExtractResult {
   if (!html.toLowerCase().includes('itemscope')) return { node: null, found: 0, notes };
   let roots: El[];
   try {
-    roots = cheerio
-      .load(clip(html), { xml: { xmlMode: false, decodeEntities: true } })
-      .root()
-      .toArray() as unknown as El[];
+    roots = parseDocument(clip(html), {
+      xmlMode: false,
+      decodeEntities: true,
+    }).children as unknown as El[];
   } catch {
     return { node: null, found: 0, notes: ['microdata_parse_failed'] };
   }

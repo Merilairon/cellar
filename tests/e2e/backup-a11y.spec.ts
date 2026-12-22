@@ -394,11 +394,11 @@ test('keyboard only (spec 5.5): export checkboxes, file picker, Check, preview, 
   await tabTo(picker);
   // The visually hidden input still shows a focus ring on its label.
   await expect(picker.locator('xpath=ancestor::label')).toHaveCSS('outline-style', 'solid');
-  const chooser = page.waitForEvent('filechooser');
-  await press('Enter');
-  await (
-    await chooser
-  ).setFiles({
+  const [chooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    press('Enter'),
+  ]);
+  await chooser.setFiles({
     name: 'kb.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(freshDoc(`${PREFIX} Keyboard`))),
@@ -425,11 +425,11 @@ test('keyboard only (spec 5.5): export checkboxes, file picker, Check, preview, 
   await expect(picker).toBeFocused(); // back at step 1, focus on the picker
 
   // Again, this time to the end.
-  const again = page.waitForEvent('filechooser');
-  await press('Enter');
-  await (
-    await again
-  ).setFiles({
+  const [again] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    press('Enter'),
+  ]);
+  await again.setFiles({
     name: 'kb.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(freshDoc(`${PREFIX} Keyboard`))),

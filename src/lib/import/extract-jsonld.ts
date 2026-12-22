@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio';
+import { Parser } from 'htmlparser2';
 
 // Pure: html string in, Recipe node out. No network, fs or db.
 
@@ -119,11 +119,28 @@ function collect(root: unknown, out: Obj[]): void {
 const MAX_TAG_LEN = 2000;
 
 /**
+ * Read the `type` attribute of a single `<script ...>` open tag using htmlparser2's
+ * tokenizer (real HTML quoting rules, entity decoding). The tag is bounded by
+ * MAX_TAG_LEN so hostile input cannot blow up the parse.
+ */
+function scriptTypeAttr(openTag: string): string | undefined {
+  let type: string | undefined;
+  const parser = new Parser({
+    onopentag(name, attribs) {
+      if (name === 'script' && type === undefined) type = attribs.type;
+    },
+  });
+  parser.write(openTag);
+  parser.end();
+  return type;
+}
+
+/**
  * Linear scan for `<script type="application/ld+json">` blocks. A full DOM parse of
  * untrusted 5 MB input is quadratic on deeply nested markup (measured: 200k nested
  * `<div>` takes 4 s in parse5 plus 14 s for the selector), so the page is never parsed as
- * a tree. Cheerio only parses each short `<script ...>` open tag, to read its attributes
- * with real HTML quoting rules.
+ * a tree. htmlparser2 only tokenizes each short `<script ...>` open tag, to read its
+ * attributes with real HTML quoting rules.
  */
 function* ldJsonScripts(html: string): Generator<string> {
   // Case-insensitive regexes on the original string: lowercasing a copy can change its
@@ -161,7 +178,7 @@ function* ldJsonScripts(html: string): Generator<string> {
     pos = closeAt === -1 ? html.length : closeAt + 8;
     const openTag = html.slice(open, end + 1);
     if (!openTag.toLowerCase().includes('ld+json')) continue;
-    const type = cheerio.load(`${openTag}</script>`)('script').attr('type');
+    const type = scriptTypeAttr(openTag);
     if (!isLdJsonType(type)) continue;
     count++;
     if (count > MAX_SCRIPTS) {
