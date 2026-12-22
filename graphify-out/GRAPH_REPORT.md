@@ -1,16 +1,16 @@
-# Graph Report - recipe-book  (2026-11-17)
+# Graph Report - recipe-book  (2026-12-22)
 
 ## Corpus Check
-- 880 files · ~1,221,822 words
+- 881 files · ~1,224,770 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 11547 nodes · 17282 edges · 641 communities (614 shown, 27 thin omitted)
+- 11568 nodes · 17302 edges · 636 communities (609 shown, 27 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 55 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8b89f51b`
+- Built from commit: `c829ef35`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -579,7 +579,6 @@
 - [[_COMMUNITY_Community 569|Community 569]]
 - [[_COMMUNITY_Community 570|Community 570]]
 - [[_COMMUNITY_Community 571|Community 571]]
-- [[_COMMUNITY_Community 572|Community 572]]
 - [[_COMMUNITY_Community 573|Community 573]]
 - [[_COMMUNITY_Community 574|Community 574]]
 - [[_COMMUNITY_Community 575|Community 575]]
@@ -589,7 +588,6 @@
 - [[_COMMUNITY_Community 579|Community 579]]
 - [[_COMMUNITY_Community 580|Community 580]]
 - [[_COMMUNITY_Community 581|Community 581]]
-- [[_COMMUNITY_Community 582|Community 582]]
 - [[_COMMUNITY_Community 583|Community 583]]
 - [[_COMMUNITY_Community 584|Community 584]]
 - [[_COMMUNITY_Community 585|Community 585]]
@@ -601,7 +599,6 @@
 - [[_COMMUNITY_Community 591|Community 591]]
 - [[_COMMUNITY_Community 592|Community 592]]
 - [[_COMMUNITY_Community 593|Community 593]]
-- [[_COMMUNITY_Community 594|Community 594]]
 - [[_COMMUNITY_Community 595|Community 595]]
 - [[_COMMUNITY_Community 596|Community 596]]
 - [[_COMMUNITY_Community 597|Community 597]]
@@ -621,12 +618,10 @@
 - [[_COMMUNITY_Community 611|Community 611]]
 - [[_COMMUNITY_Community 612|Community 612]]
 - [[_COMMUNITY_Community 613|Community 613]]
-- [[_COMMUNITY_Community 614|Community 614]]
 - [[_COMMUNITY_Community 615|Community 615]]
 - [[_COMMUNITY_Community 616|Community 616]]
 - [[_COMMUNITY_Community 617|Community 617]]
 - [[_COMMUNITY_Community 618|Community 618]]
-- [[_COMMUNITY_Community 619|Community 619]]
 - [[_COMMUNITY_Community 620|Community 620]]
 - [[_COMMUNITY_Community 621|Community 621]]
 - [[_COMMUNITY_Community 622|Community 622]]
@@ -663,12 +658,12 @@
   README.md → docs/deployment.md
 - `runDb()` --calls--> `raw()`  [INFERRED]
   scripts/perf-v042.ts → docker/browser/test/helpers.ts
+- `deriveMapInput()` --calls--> `R()`  [INFERRED]
+  tests/helpers/mapper-structure.ts → src/lib/import/extract-jsonld.test.ts
+- `runCase()` --calls--> `mapGrid()`  [EXTRACTED]
+  scripts/mapper-corpus.ts → src/lib/import/map-grid.ts
 - `runCorpus()` --calls--> `runImport()`  [EXTRACTED]
   scripts/import-corpus.ts → src/lib/import/pipeline.ts
-- `zipRun()` --calls--> `buildBackup()`  [EXTRACTED]
-  scripts/export-sizes.ts → src/lib/backup/export.ts
-- `zipRun()` --calls--> `addPhotos()`  [EXTRACTED]
-  scripts/export-sizes.ts → src/lib/backup/test-fixtures.ts
 
 ## Hyperedges (group relationships)
 - **Cellar planning document set** — prd, project, data_model, release_plan, task_assignments [INFERRED 0.85]
@@ -683,135 +678,135 @@
 - **v0.5.1 release gate reports** — tasks_v0_5_1_code_review, tasks_v0_5_1_reality_check, tasks_v0_5_1_security_checkpoint, tasks_v0_5_1_visual_report [INFERRED 0.85]
 - **Milestones 01-05 delivery series** — milestones_01_foundation, milestones_02_recipe_view, milestones_03_url_import, milestones_04_search_edit, milestones_05_share_export [INFERRED 0.85]
 
-## Communities (641 total, 27 thin omitted)
+## Communities (636 total, 27 thin omitted)
 
 ### Community 0 - "connection.ts cluster"
-Cohesion: 0.04
-Nodes (88): adminResetByEmail(), AdminResetResult, MESSAGES, runAdminReset(), setup(), setup(), createInvite(), generateToken() (+80 more)
+Cohesion: 0.05
+Nodes (82): deactivateUser(), deleteUser(), listUsersForAdmin(), RecipeChoice, adminResetByEmail(), AdminResetResult, MESSAGES, runAdminReset() (+74 more)
 
 ### Community 1 - "service.ts cluster"
-Cohesion: 0.06
-Nodes (77): deleteNote(), listNotes(), NoteDeletePolicy, NoteItem, NoteLimitError, updateNote(), listPhotoPathsByRecipe(), deleteRating() (+69 more)
+Cohesion: 0.04
+Nodes (116): deleteNote(), insertNote(), listNotes(), NoteDeletePolicy, NoteItem, NoteLimitError, updateNote(), countPhotos() (+108 more)
 
 ### Community 2 - "restore-route.test.ts cluster"
 Cohesion: 0.07
-Nodes (61): BackupExportError, buildBackup(), env, get(), recipeWithPhotos(), registry, state, env (+53 more)
+Nodes (62): buildBackup(), env, recipeWithPhotos(), registry, state, own(), world(), env (+54 more)
 
 ### Community 3 - "service.ts cluster"
-Cohesion: 0.04
-Nodes (64): confinedRawHtmlPath(), createImportJob(), failStaleFetchingJobs(), getImportJobForUser(), ImportJobPatch, ImportJobRow, markImportJobSaved(), PRUNABLE_STATUSES (+56 more)
+Cohesion: 0.03
+Nodes (72): confinedRawHtmlPath(), failStaleFetchingJobs(), getImportJobForUser(), ImportJobPatch, ImportJobRow, PRUNABLE_STATUSES, pruneImportJobs(), PruneResult (+64 more)
 
 ### Community 4 - "route.ts cluster"
-Cohesion: 0.11
-Nodes (44): Ctx, POST(), readStrategy(), RestoreForbiddenError, POST(), Streamed, streamToFile(), fail() (+36 more)
+Cohesion: 0.09
+Nodes (49): Ctx, POST(), readStrategy(), apply(), stage(), RestoreForbiddenError, applyReq(), Strategy (+41 more)
 
 ### Community 5 - "helpers.ts cluster"
-Cohesion: 0.05
-Nodes (32): Account, ADMIN, registerViaInvite(), signIn(), hydrated(), importUrl(), me, links (+24 more)
+Cohesion: 0.10
+Nodes (14): ADMIN, signIn(), hydrated(), importUrl(), me, PNG, links, SCHEMES (+6 more)
 
 ### Community 6 - "getDb() cluster"
-Cohesion: 0.09
-Nodes (55): POST(), PUT(), getDb(), globalForDb, getPhoto(), Ctx, DELETE, GET (+47 more)
+Cohesion: 0.08
+Nodes (62): POST(), PUT(), getDb(), globalForDb, getPhoto(), Ctx, DELETE, GET (+54 more)
 
 ### Community 7 - "recipes.ts cluster"
-Cohesion: 0.05
-Nodes (54): Conn, reindexRecipe(), Tx, withDeferredFts(), coverPhotoIdsFor(), readableBy(), allRows(), sqlSet() (+46 more)
+Cohesion: 0.04
+Nodes (68): restoreTrees(), Conn, reindexRecipe(), Tx, withDeferredFts(), markImportJobSaved(), coverPhotoIdsFor(), readableBy() (+60 more)
 
 ### Community 8 - "backup-logic.ts cluster"
-Cohesion: 0.06
-Nodes (55): applyCount(), applyError(), ApplyFailure, ApplyResult, backupContentType(), Body, exportHref(), focusOn() (+47 more)
+Cohesion: 0.08
+Nodes (48): applyCount(), applyError(), ApplyFailure, ApplyResult, backupContentType(), Body, focusOn(), FocusTarget (+40 more)
 
 ### Community 9 - "backup.spec.ts cluster"
 Cohesion: 0.08
-Nodes (47): readZip(), audit(), member, VIEWS, idsA, member, mover, NOTE (+39 more)
+Nodes (48): readZip(), audit(), member, VIEWS, idsA, member, mover, NOTE (+40 more)
 
 ### Community 10 - "extract-microdata.ts cluster"
-Cohesion: 0.06
-Nodes (47): stripTree(), collect(), extractRecipeNode(), ExtractResult, ingredientCount(), Obj, parseScript(), repairJson() (+39 more)
+Cohesion: 0.15
+Nodes (23): collect(), attr(), Budget, buildRecipe(), collapse(), El, first(), isScope() (+15 more)
 
 ### Community 11 - "state.ts cluster"
-Cohesion: 0.04
-Nodes (58): EditorIssues, IssueTarget, mapServerErrors(), ParsedPath, ING, STP, gridPayloadSchemaCheck(), recreateSection() (+50 more)
+Cohesion: 0.06
+Nodes (41): EditorIssue, EditorIssues, issuesFor(), IssueTarget, mapServerErrors(), ParsedPath, parseIssuePath(), resolveIssueTarget() (+33 more)
 
 ### Community 12 - "units.ts cluster"
-Cohesion: 0.22
-Nodes (16): unitSystem(), convertAcross(), convertRange(), convertWithin(), dimensionOf(), systemOf(), WITHIN, validQty() (+8 more)
+Cohesion: 0.06
+Nodes (62): unitSystem(), Part(), completeMeasures(), IngredientSides, storeRounded(), base, convertAcross(), convertRange() (+54 more)
 
 ### Community 13 - "reducer.ts cluster"
-Cohesion: 0.07
-Nodes (58): canRedo(), canUndo(), commit(), createHistory(), History, isDirty(), markSaved(), redo() (+50 more)
+Cohesion: 0.06
+Nodes (59): canRedo(), canUndo(), commit(), createHistory(), History, isDirty(), markSaved(), redo() (+51 more)
 
 ### Community 14 - "getEnv() cluster"
-Cohesion: 0.09
-Nodes (41): clearSessionCookie(), cookieOptions(), readSessionCookie(), setSessionCookie(), isCsrfSafe(), SAFE, deleteUserSchema, email (+33 more)
+Cohesion: 0.07
+Nodes (56): clearSessionCookie(), cookieOptions(), readSessionCookie(), setSessionCookie(), isCsrfSafe(), SAFE, deleteUserSchema, email (+48 more)
 
 ### Community 15 - "GridEditorTable.tsx cluster"
-Cohesion: 0.14
-Nodes (23): GridEditorTable(), bannerId(), defaultTarget(), NAV_KEYS, navigate(), NavKey, NavResult, RovingTarget (+15 more)
+Cohesion: 0.07
+Nodes (42): EditorSection, EditorStep, StepFields, StepKind, GridEditorTable(), GridEditorTableProps, TableTarget, bannerId() (+34 more)
 
 ### Community 16 - "users cluster"
 Cohesion: 0.04
 Nodes (49): admin, users, alreadyDeactivated, csrf, forbidden, invalidInput, invalidReassign, lastAdmin (+41 more)
 
 ### Community 17 - "schema.ts cluster"
-Cohesion: 0.06
-Nodes (35): BackupActor, BackupForbiddenError, BuildOptions, Tx, bigDoc(), BACKUP_VERSION, BackupError, BackupIngredient (+27 more)
+Cohesion: 0.04
+Nodes (69): BackupActor, BuildOptions, Tx, describeVersion(), migrateBackup(), MigrateResult, parseV1(), findUnsafeStructure() (+61 more)
 
 ### Community 18 - "useRowActions.tsx cluster"
-Cohesion: 0.11
-Nodes (22): TextPatch, EditorIngredient, MAX_LINE, ParsedRow, parseRowText(), portionOf(), rowLine(), rowsOf() (+14 more)
+Cohesion: 0.10
+Nodes (26): canAddSection(), canDeleteSection(), TextPatch, EditorIngredient, LIMITS, MAX_LINE, ParsedRow, parseRowText() (+18 more)
 
 ### Community 19 - "v0.4.1 Tasklist (M4b Grid editor) cluster"
 Cohesion: 0.04
 Nodes (48): v0.4.0 Reality Check, v0.4.0 verdict: READY for amd64 with conditions, v0.4.0 Security Checkpoint, F1 High finding (fixed), F3 Low finding (open), v0.4.0 Tasklist (M4a Search, tags, units, scaling), Migration 0005: tag, recipe_tag, recipe_fts, Search service GET /api/recipes?q=&tag=&author= (+40 more)
 
 ### Community 20 - "SAMPLES cluster"
-Cohesion: 0.07
-Nodes (39): shot(), SAMPLES, me, ids, me, other, live, me (+31 more)
+Cohesion: 0.06
+Nodes (43): shot(), ORIGIN, SAMPLES, me, ids, me, other, FORMATS (+35 more)
 
 ### Community 21 - "GridEditor.tsx cluster"
-Cohesion: 0.05
-Nodes (50): EditorIssue, parseIssuePath(), resolveIssueTarget(), isDirty(), EditorDoc, Announcer, createAnnouncer(), gapNames() (+42 more)
+Cohesion: 0.06
+Nodes (38): canRedo(), canUndo(), Announcer, createAnnouncer(), GridEditor(), GridEditorProps, KeyboardHelp(), cake (+30 more)
 
 ### Community 22 - "samples.ts cluster"
-Cohesion: 0.15
-Nodes (12): buildMatchQuery(), ids(), make(), SHARE, RecipeSearchItem, Row, SearchOptions, searchRecipes() (+4 more)
+Cohesion: 0.12
+Nodes (14): extractRecipeNode(), ExtractResult, ingredientCount(), Obj, parseScript(), repairJson(), cases, unwrap() (+6 more)
 
 ### Community 23 - "hydrated() cluster"
-Cohesion: 0.10
-Nodes (20): ORIGIN, owner, apiPhotos(), apiUpload(), expectLoaded(), makeImage(), PhotoRow, SVG_AS_JPG (+12 more)
+Cohesion: 0.11
+Nodes (16): openManager(), owner, apiPhotos(), apiUpload(), expectLoaded(), makeImage(), PhotoRow, SVG_AS_JPG (+8 more)
 
 ### Community 24 - "map-grid.ts cluster"
 Cohesion: 0.10
-Nodes (35): bestLevel(), Budget, BudgetExceeded, buildIndex(), dropModifiers(), findMentions(), Mention, MODIFIERS (+27 more)
+Nodes (36): bestLevel(), Budget, BudgetExceeded, buildIndex(), dropModifiers(), findMentions(), Mention, MODIFIERS (+28 more)
 
 ### Community 25 - "map-types.ts cluster"
-Cohesion: 0.10
-Nodes (23): clamp01(), computeConfidence(), CONFIDENCE_THRESHOLDS, levelOf(), round2(), perfect, MAP_LIMITS, MapFailureReason (+15 more)
+Cohesion: 0.06
+Nodes (35): R(), counted(), MAPPER_FILES, clamp01(), computeConfidence(), CONFIDENCE_THRESHOLDS, levelOf(), round2() (+27 more)
 
 ### Community 26 - "normalize.ts cluster"
-Cohesion: 0.12
-Nodes (28): isoDurationToMinutes(), resolveStepHeadings(), arr(), buildMapInput(), collectSteps(), collectTags(), coverUrl(), hostName() (+20 more)
+Cohesion: 0.18
+Nodes (19): isoDurationToMinutes(), arr(), collectSteps(), collectTags(), coverUrl(), hostName(), isObj(), normalizeRecipe() (+11 more)
 
 ### Community 27 - "grid-editor-keyboard.spec.ts cluster"
-Cohesion: 0.09
-Nodes (29): g, detail(), focusStepAtRow(), label(), me, reach(), tableStop(), typeInto() (+21 more)
+Cohesion: 0.07
+Nodes (37): g, detail(), focusStepAtRow(), label(), me, reach(), tableStop(), typeInto() (+29 more)
 
 ### Community 28 - "share-state.ts cluster"
-Cohesion: 0.14
-Nodes (22): RecipeActionSlot(), Visibility, bump(), chipKey, copyPlan, FocusTarget, gone(), initialShareState() (+14 more)
+Cohesion: 0.11
+Nodes (27): PhotosToggle(), RecipeActionSlot(), Visibility, bump(), chipKey, copyPlan, FocusTarget, gone() (+19 more)
 
 ### Community 29 - "import_job_recipe_id_recipe_id_fk cluster"
 Cohesion: 0.07
 Nodes (30): import_job_recipe_id_recipe_id_fk, import_job_user_id_user_id_fk, compositePrimaryKeys, foreignKeys, indexes, name, columns, isUnique (+22 more)
 
 ### Community 30 - "getCurrentUser() cluster"
-Cohesion: 0.15
-Nodes (19): listUsersForAdmin(), AdminCheck, requireAdmin(), enforce(), enforce(), listUsers(), ActionState, createInviteAction() (+11 more)
+Cohesion: 0.17
+Nodes (17): requireAdmin(), enforce(), enforce(), enforce(), ActionState, createInviteAction(), createResetAction(), deactivateAction() (+9 more)
 
 ### Community 31 - "step-verbs.ts cluster"
-Cohesion: 0.09
-Nodes (38): BROWN_NOUN_NEXT, classAt(), classifyStep(), classifyTokens(), COMBINE, COOK, CREAM_NOUN_PREV, detectGroupRef() (+30 more)
+Cohesion: 0.08
+Nodes (40): MAPPER_PATTERNS, pattern(), BROWN_NOUN_NEXT, classAt(), classifyStep(), classifyTokens(), COMBINE, COOK (+32 more)
 
 ### Community 32 - "v0.3.2 (M3c Headless sidecar) Tasklist cluster"
 Cohesion: 0.06
@@ -838,44 +833,44 @@ Cohesion: 0.06
 Nodes (38): created_by, email, expires_at, id, token_hash, used_at, autoincrement, name (+30 more)
 
 ### Community 38 - "mapper-corpus.ts cluster"
-Cohesion: 0.07
-Nodes (41): compareStructure(), Comparison, deriveMapInput(), ExpectedSection, normalizeExpected(), rng(), same(), SectionLike (+33 more)
+Cohesion: 0.09
+Nodes (33): compareStructure(), Comparison, deriveMapInput(), ExpectedSection, normalizeExpected(), rng(), same(), SectionLike (+25 more)
 
 ### Community 39 - "RecipeView.tsx cluster"
-Cohesion: 0.06
-Nodes (48): countPhotos(), deletePhoto(), getCoverPhoto(), insertCoverPhoto(), insertPhotoRows(), listPhotos(), ORDER, PhotoLimitError (+40 more)
+Cohesion: 0.14
+Nodes (17): Headless, attachMapping(), byteLength(), MapFn, decodeBody(), failed(), ImportDeps, ImportInput (+9 more)
 
 ### Community 40 - "Cellar Data Model cluster"
 Cohesion: 0.06
 Nodes (35): Backup and restore (JSON export with photos), Browser sidecar (headless Chromium renderer), Sidecar seccomp profile, Cellar Data Model, REST API Surface, Grid Model, Import Pipeline, JSON Backup Format (+27 more)
 
 ### Community 41 - "photos.test.ts cluster"
-Cohesion: 0.09
-Nodes (28): busyResponse(), Ctx, POST(), readCappedBytes(), photoFailure, add(), as(), ctx() (+20 more)
+Cohesion: 0.10
+Nodes (21): add(), as(), ctx(), delPhoto(), get(), getPhoto(), jsonReq(), makeRecipe() (+13 more)
 
 ### Community 42 - "map-sections.ts cluster"
-Cohesion: 0.19
-Nodes (20): toIngredientFields(), AMBIGUOUS_PREFIXES, AssignedSection, Assignment, capitalize(), hasDigit(), ingredientHeadingTitle(), ingredientsFromLines() (+12 more)
+Cohesion: 0.08
+Nodes (43): capLine(), cleanText(), CONTAINERS, FRACTIONS, IngredientFields, NUM_AT_START, numValue(), parse() (+35 more)
 
 ### Community 43 - "headless-client.ts cluster"
 Cohesion: 0.09
-Nodes (21): errSchema, HeadlessConfig, HeadlessDeps, HeadlessTransport, HeadlessTransportRequest, HeadlessTransportResponse, isHeadlessEnabled(), limit() (+13 more)
+Nodes (23): createHeadless(), errSchema, HeadlessBusyError, HeadlessConfig, HeadlessDeps, HeadlessPage, HeadlessTransport, HeadlessTransportRequest (+15 more)
 
 ### Community 44 - "env.ts cluster"
-Cohesion: 0.10
-Nodes (20): Env, envBool, optionalString, parseEnv(), PLACEHOLDER_SECRETS, posInt(), rateLimitShape(), schema (+12 more)
+Cohesion: 0.09
+Nodes (21): Env, envBool, optionalString, parseEnv(), PLACEHOLDER_SECRETS, posInt(), rateLimitShape(), schema (+13 more)
 
 ### Community 45 - "CookMode.tsx cluster"
-Cohesion: 0.05
-Nodes (71): browserHistoryEnv, createCookHistory(), HistoryEnv, resetCookHistorySkips(), cookProgress(), cookTotals(), ingredientKey(), stepKey() (+63 more)
+Cohesion: 0.06
+Nodes (67): browserHistoryEnv, createCookHistory(), HistoryEnv, resetCookHistorySkips(), cookProgress(), cookTotals(), ingredientKey(), stepKey() (+59 more)
 
 ### Community 46 - "doc() cluster"
-Cohesion: 0.08
-Nodes (33): bottom(), col(), make(), names(), recipe(), spansOf(), top(), issuesFor() (+25 more)
+Cohesion: 0.09
+Nodes (30): bottom(), col(), make(), names(), recipe(), spansOf(), top(), isDirty() (+22 more)
 
 ### Community 47 - "note_recipe_id_recipe_id_fk cluster"
 Cohesion: 0.06
-Nodes (33): note_body_len_chk, note_shared_chk, note, note_recipe_id_recipe_id_fk, note_user_id_user_id_fk, autoincrement, name, value (+25 more)
+Nodes (35): note, note_recipe_id_recipe_id_fk, note_user_id_user_id_fk, note_recipe_id_idx, note_user_id_idx, autoincrement, compositePrimaryKeys, foreignKeys (+27 more)
 
 ### Community 48 - "recipe_id cluster"
 Cohesion: 0.06
@@ -883,11 +878,11 @@ Nodes (31): file_path, height, position, thumb_path, width, autoincrement, name,
 
 ### Community 49 - "route.ts cluster"
 Cohesion: 0.14
-Nodes (19): createHeadless(), importLog(), serverFetchOptions(), serverHeadless(), POST(), importRequestSchema, restoreLimiter(), importLimiter() (+11 more)
+Nodes (11): IMPORT_ERROR_CODES, ImportErrorCode, deps, ImportErrorCodeValue, ImportJobResponse, importRequestSchema, saveRequestSchema, catalogKeys (+3 more)
 
 ### Community 50 - "en.json cluster"
-Cohesion: 0.04
-Nodes (49): common, goHome, home, invalidLink, loading, logout, home, intro (+41 more)
+Cohesion: 0.05
+Nodes (37): common, goHome, home, invalidLink, loading, logout, home, intro (+29 more)
 
 ### Community 51 - "expires_at cluster"
 Cohesion: 0.04
@@ -895,15 +890,15 @@ Nodes (51): created_at, created_by, email, expires_at, id, token_hash, used_at, 
 
 ### Community 52 - "created_at cluster"
 Cohesion: 0.06
-Nodes (32): autoincrement, name, notNull, primaryKey, type, body, created_at, shared (+24 more)
+Nodes (32): autoincrement, name, notNull, primaryKey, type, body, recipe_id, shared (+24 more)
 
 ### Community 53 - "columns cluster"
 Cohesion: 0.05
-Nodes (38): draft_json, error_code, method, raw_html_path, status, url, autoincrement, name (+30 more)
+Nodes (37): created_at, draft_json, error_code, method, raw_html_path, url, autoincrement, name (+29 more)
 
 ### Community 54 - "ReviewForm.tsx cluster"
-Cohesion: 0.16
-Nodes (15): initialMapState(), MapAction, MapEvent, MapMode, mapReducer(), MapState, MapStatus, saveViewMode() (+7 more)
+Cohesion: 0.08
+Nodes (37): MappingLevel, initialMapState(), MapAction, MapEvent, MapMode, mapReducer(), MapState, MapStatus (+29 more)
 
 ### Community 55 - "import-mapping.spec.ts cluster"
 Cohesion: 0.11
@@ -914,8 +909,8 @@ Cohesion: 0.05
 Nodes (37): metric_qty, metric_qty_max, metric_unit, name, raw_text, us_unit, columns, autoincrement (+29 more)
 
 ### Community 57 - "form-model.ts cluster"
-Cohesion: 0.11
-Nodes (18): joinQtyRange(), DraftSections, emptyForm(), emptySection(), emptyStep(), formFromDraftMode(), formFromDraftSections(), formToPayload() (+10 more)
+Cohesion: 0.07
+Nodes (42): joinQtyRange(), ConvertToGrid(), Spans, FieldError(), ControlProps, fieldId(), FormField(), IngredientTextarea() (+34 more)
 
 ### Community 58 - "RecipeGrid.tsx cluster"
 Cohesion: 0.04
@@ -926,8 +921,8 @@ Cohesion: 0.13
 Nodes (21): Addr, canonicalHost(), Connector, createJobProxy(), FALLBACK, headersSuspicious(), HOP, JobProxy (+13 more)
 
 ### Community 60 - "server.ts cluster"
-Cohesion: 0.15
-Nodes (10): loadConfig(), createSidecar(), ErrorCode, HTTP_LIMITS, main(), Renderer, ServerOptions, sha() (+2 more)
+Cohesion: 0.12
+Nodes (14): loadConfig(), createSidecar(), ErrorCode, HTTP_LIMITS, main(), Renderer, RenderError, ServerOptions (+6 more)
 
 ### Community 61 - "warning cluster"
 Cohesion: 0.07
@@ -939,27 +934,27 @@ Nodes (27): password_reset_created_by_user_id_fk, password_reset_user_id_user_id
 
 ### Community 63 - "RecipeForm.tsx cluster"
 Cohesion: 0.16
-Nodes (15): FieldError(), ControlProps, FormField(), IngredientTextarea(), FormTarget, STEP_LABELS, TOP_LABELS, Props (+7 more)
+Nodes (17): requestImport(), classifyResponse(), DialogAction, DialogState, HeadlessState, ImportFailure, initialState, isCode() (+9 more)
 
 ### Community 64 - "schemas.ts cluster"
 Cohesion: 0.10
-Nodes (35): describeVersion(), migrateBackup(), MigrateResult, parseV1(), findUnsafeStructure(), FORBIDDEN_KEYS, parseBackupJson(), ParseResult (+27 more)
+Nodes (17): columnStep, displayPrimarySchema, gridInputSchema, httpUrl, ingredientInputSchema, nonNegNum, optText(), SectionInput (+9 more)
 
 ### Community 65 - "perf-v042.ts cluster"
-Cohesion: 0.10
-Nodes (22): insertNote(), insertPhoto(), upsertRating(), listRecipes(), create, db, grid, ids (+14 more)
+Cohesion: 0.14
+Nodes (10): create, db, grid, ids, N, probes, search, SHARE (+2 more)
 
 ### Community 66 - "display.ts cluster"
-Cohesion: 0.22
-Nodes (10): DisplayOptions, formatMeasure(), FRACTIONS, MeasureFields, measureParts, partText(), base, f() (+2 more)
+Cohesion: 0.20
+Nodes (13): detectPasteKind(), Node, PasteKind, recipeNodeFromPaste(), splitPlainText(), capCodePoints(), decodeEntitiesOnce(), NAMED (+5 more)
 
 ### Community 67 - "id cluster"
 Cohesion: 0.08
-Nodes (26): created_by, email, id, token_hash, autoincrement, name, notNull, primaryKey (+18 more)
+Nodes (26): created_by, email, token_hash, used_at, autoincrement, name, notNull, primaryKey (+18 more)
 
 ### Community 68 - "page.tsx cluster"
-Cohesion: 0.20
-Nodes (17): FILTER_OPTIONS, Page(), SearchParams, RatingFilter(), ResultsStatus(), createDebouncer(), firstParam(), ListFilters (+9 more)
+Cohesion: 0.19
+Nodes (18): FILTER_OPTIONS, parseMinRating(), Page(), SearchParams, RatingFilter(), ResultsStatus(), createDebouncer(), firstParam() (+10 more)
 
 ### Community 69 - "Header.tsx cluster"
 Cohesion: 0.14
@@ -967,7 +962,7 @@ Nodes (15): AppLayout(), RootLayout(), AppShell(), Header(), NavLinks(), ICON, K
 
 ### Community 70 - "import-state.ts cluster"
 Cohesion: 0.07
-Nodes (41): generateMetadata(), Home(), getCurrentUser(), BackupPage(), generateMetadata(), countUsers(), generateMetadata(), Page() (+33 more)
+Nodes (41): generateMetadata(), Home(), AdminCheck, getCurrentUser(), BackupPage(), generateMetadata(), countUsers(), generateMetadata() (+33 more)
 
 ### Community 71 - "user_id cluster"
 Cohesion: 0.06
@@ -982,12 +977,12 @@ Cohesion: 0.08
 Nodes (25): ingredient_display_primary_chk, ingredient_recipe_id_recipe_id_fk, ingredient_section_id_section_id_fk, checkConstraints, compositePrimaryKeys, name, value, foreignKeys (+17 more)
 
 ### Community 74 - "ingredient-parser.ts cluster"
-Cohesion: 0.15
-Nodes (20): capLine(), cleanText(), CONTAINERS, FRACTIONS, IngredientFields, NUM_AT_START, numValue(), parse() (+12 more)
+Cohesion: 0.14
+Nodes (13): 1. Static gates (clean clone, `npm ci`), 2. Full e2e in the pinned image, 3. `docker compose up` from the clean clone, only `SESSION_SECRET` set, 4. Upgrade from a v0.4.2 volume, 5. Milestone acceptance criteria (`milestones/05-share-export.md`), by hand against the running instance (`localhost:3000`), 6. v1.0 checklist (`docs/RELEASE_PLAN.md`), item by item, 7. Backup and restore on a clean instance (two compose projects), 8. What I did not test (+5 more)
 
 ### Community 75 - "span-drag.ts cluster"
-Cohesion: 0.07
-Nodes (50): canAddSection(), canDeleteSection(), EditorAction, Span, EditorSection, EditorState, EditorStep, LIMITS (+42 more)
+Cohesion: 0.18
+Nodes (20): Span, autoScrollSpeed(), boundaryFromY(), clamp(), dragCancel(), dragEnd(), dragMove(), dragStart() (+12 more)
 
 ### Community 76 - "index.ts cluster"
 Cohesion: 0.05
@@ -1007,11 +1002,11 @@ Nodes (19): PROBLEM_KEYS, problemKey(), TagInput(), addMany(), AddManyResult, Ad
 
 ### Community 80 - "map-split.ts cluster"
 Cohesion: 0.14
-Nodes (22): mapSection(), canonicalUnit(), isAlpha(), isDigit(), isSplitCandidate(), markerBefore(), MEASURE_UNITS, PartialMarker (+14 more)
+Nodes (20): canonicalUnit(), isAlpha(), isDigit(), markerBefore(), MEASURE_UNITS, PartialMarker, perStep(), Portion (+12 more)
 
 ### Community 81 - "safe-fetch.ts cluster"
-Cohesion: 0.06
-Nodes (41): requestImport(), ImportErrorCode, classifyResponse(), DialogAction, DialogState, HeadlessState, ImportFailure, initialState (+33 more)
+Cohesion: 0.11
+Nodes (22): blockedV4(), blockedV6(), isBlockedHostname(), isBlockedIp(), isIpLiteral(), parseV4(), parseV6(), ACCEPT (+14 more)
 
 ### Community 82 - "session_user_id_user_id_fk cluster"
 Cohesion: 0.09
@@ -1046,16 +1041,16 @@ Cohesion: 0.10
 Nodes (20): compilerOptions, allowImportingTsExtensions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib (+12 more)
 
 ### Community 90 - "media-ui.test.tsx cluster"
-Cohesion: 0.20
-Nodes (12): parseMinRating(), RatingState, starFill(), withMyRating(), withoutMyRating(), RatingPanel(), CardRating(), RatingSummary() (+4 more)
+Cohesion: 0.16
+Nodes (14): RatingState, starFill(), withMyRating(), withoutMyRating(), RatingPanel(), CardRating(), RatingSummary(), useAvg() (+6 more)
 
 ### Community 91 - "process.test.ts cluster"
 Cohesion: 0.24
 Nodes (11): animatedWebp(), Case, cases, gif(), IMPORT, jpeg(), png(), pngBomb() (+3 more)
 
 ### Community 92 - "render.ts cluster"
-Cohesion: 0.11
-Nodes (20): ALL_ARGS, Config, decide(), installPolicy(), Resolver, TestOverrides, checkEntryUrl(), navigate() (+12 more)
+Cohesion: 0.15
+Nodes (13): Config, installPolicy(), Resolver, TestOverrides, navigate(), RenderDeps, renderPage(), RenderRequest (+5 more)
 
 ### Community 93 - "link cluster"
 Cohesion: 0.10
@@ -1075,19 +1070,19 @@ Nodes (38): draft_json, error_code, method, raw_html_path, status, updated_at, a
 
 ### Community 97 - "columns cluster"
 Cohesion: 0.05
-Nodes (38): draft_json, error_code, method, raw_html_path, status, updated_at, autoincrement, name (+30 more)
+Nodes (38): draft_json, error_code, status, updated_at, url, user_id, autoincrement, name (+30 more)
 
 ### Community 98 - "columns cluster"
 Cohesion: 0.05
-Nodes (44): draft_json, error_code, method, raw_html_path, status, updated_at, user_id, autoincrement (+36 more)
+Nodes (37): draft_json, error_code, method, raw_html_path, updated_at, url, autoincrement, name (+29 more)
 
 ### Community 99 - "notes-schema.test.ts cluster"
-Cohesion: 0.23
-Nodes (13): MIGRATIONS_FOLDER, Entry, addNote(), addPhoto(), addRating(), addRecipe(), addUser(), all() (+5 more)
+Cohesion: 0.36
+Nodes (11): addNote(), addPhoto(), addRating(), addRecipe(), addUser(), all(), c(), count() (+3 more)
 
 ### Community 100 - "browser.ts cluster"
-Cohesion: 0.24
-Nodes (12): BASE_ARGS, browserEnv(), launchBrowser(), NETWORK_ARGS, assertLaunchArgs(), evaluateSandbox(), explainLaunchFailure(), FORBIDDEN_FLAGS (+4 more)
+Cohesion: 0.21
+Nodes (15): ALL_ARGS, BASE_ARGS, browserEnv(), launchBrowser(), NETWORK_ARGS, decide(), checkEntryUrl(), assertLaunchArgs() (+7 more)
 
 ### Community 101 - "columns cluster"
 Cohesion: 0.06
@@ -1114,8 +1109,8 @@ Cohesion: 0.11
 Nodes (19): invite_created_by_user_id_fk, invite_token_hash_unique, checkConstraints, compositePrimaryKeys, columnsFrom, columnsTo, name, onDelete (+11 more)
 
 ### Community 107 - "invite_created_by_user_id_fk cluster"
-Cohesion: 0.08
-Nodes (24): dialect, invite_created_by_user_id_fk, id, invite_token_hash_unique, checkConstraints, compositePrimaryKeys, columnsFrom, columnsTo (+16 more)
+Cohesion: 0.11
+Nodes (19): invite_created_by_user_id_fk, invite_token_hash_unique, checkConstraints, compositePrimaryKeys, columnsFrom, columnsTo, name, onDelete (+11 more)
 
 ### Community 108 - "password_reset_created_by_user_id_fk cluster"
 Cohesion: 0.07
@@ -1126,8 +1121,8 @@ Cohesion: 0.07
 Nodes (28): recipe_view_mode_chk, recipe_visibility_chk, recipe_copied_from_id_recipe_id_fk, recipe_owner_id_user_id_fk, checkConstraints, compositePrimaryKeys, columnsFrom, columnsTo (+20 more)
 
 ### Community 110 - "section_recipe_id_recipe_id_fk cluster"
-Cohesion: 0.11
-Nodes (19): section_recipe_id_recipe_id_fk, section_recipe_position_uq, checkConstraints, compositePrimaryKeys, foreignKeys, indexes, name, columnsFrom (+11 more)
+Cohesion: 0.08
+Nodes (24): dialect, section_recipe_id_recipe_id_fk, id, section_recipe_position_uq, prevId, checkConstraints, compositePrimaryKeys, foreignKeys (+16 more)
 
 ### Community 111 - "columns cluster"
 Cohesion: 0.06
@@ -1147,7 +1142,7 @@ Nodes (27): password_reset_created_by_user_id_fk, password_reset_user_id_user_id
 
 ### Community 115 - "columns cluster"
 Cohesion: 0.06
-Nodes (32): created_at, file_path, height, position, width, autoincrement, name, notNull (+24 more)
+Nodes (31): created_at, file_path, height, recipe_id, width, autoincrement, name, notNull (+23 more)
 
 ### Community 116 - "columns cluster"
 Cohesion: 0.33
@@ -1171,19 +1166,19 @@ Nodes (27): password_reset_created_by_user_id_fk, password_reset_user_id_user_id
 
 ### Community 121 - "columns cluster"
 Cohesion: 0.06
-Nodes (32): created_at, file_path, height, position, width, autoincrement, name, notNull (+24 more)
+Nodes (32): created_at, file_path, height, is_cover, width, autoincrement, name, notNull (+24 more)
 
 ### Community 122 - "columns cluster"
 Cohesion: 0.05
-Nodes (37): group_label, metric_unit, note, split_group_id, us_qty, us_qty_max, autoincrement, name (+29 more)
+Nodes (38): display_primary, name, note, raw_text, section_id, us_unit, autoincrement, default (+30 more)
 
 ### Community 123 - "styles.ts cluster"
-Cohesion: 0.09
-Nodes (27): Note, CoverImage(), T, uploadErrorMessage(), CODE_KEYS, contentTypeFor(), EXT_TYPES, PickedFile (+19 more)
+Cohesion: 0.11
+Nodes (22): CoverImage(), T, uploadErrorMessage(), CODE_KEYS, contentTypeFor(), EXT_TYPES, PickedFile, precheck() (+14 more)
 
 ### Community 124 - "import-corpus.ts cluster"
-Cohesion: 0.18
-Nodes (16): check(), checkMap(), CorpusOptions, Expectation, FIXTURE_DIR, HeadlessExpectation, HeadlessReport, MapExpectation (+8 more)
+Cohesion: 0.20
+Nodes (14): check(), checkMap(), CorpusOptions, Expectation, FIXTURE_DIR, HeadlessExpectation, HeadlessReport, MapExpectation (+6 more)
 
 ### Community 125 - "search-schema.test.ts cluster"
 Cohesion: 0.25
@@ -1199,7 +1194,7 @@ Nodes (18): review, alreadySaved, attribution, coverFailed, coverNote, discard, 
 
 ### Community 128 - "expires_at cluster"
 Cohesion: 0.11
-Nodes (18): expires_at, user_id, autoincrement, name, notNull, primaryKey, type, checkConstraints (+10 more)
+Nodes (19): created_at, id, user_id, autoincrement, name, notNull, primaryKey, type (+11 more)
 
 ### Community 129 - "ScaleControls.test.tsx cluster"
 Cohesion: 0.05
@@ -1254,12 +1249,12 @@ Cohesion: 0.12
 Nodes (17): devDependencies, @axe-core/playwright, drizzle-kit, esbuild, eslint, eslint-config-next, @playwright/test, prettier (+9 more)
 
 ### Community 142 - "ReviewForm.mapping.test.tsx cluster"
-Cohesion: 0.20
-Nodes (12): MappingProposal, draft(), html(), ing(), proposal(), review(), wrap(), KEYS (+4 more)
+Cohesion: 0.23
+Nodes (8): GridIngredient, GridSection, GridStep, GridValidation, isGridValid(), rows(), sec(), validateSection()
 
 ### Community 143 - "notes.test.ts cluster"
-Cohesion: 0.11
-Nodes (20): add(), as(), ctx(), Item, list(), makeRecipe(), req(), same (+12 more)
+Cohesion: 0.08
+Nodes (32): User, add(), as(), ctx(), Item, list(), makeRecipe(), req() (+24 more)
 
 ### Community 144 - "photo-upload.ts cluster"
 Cohesion: 0.05
@@ -1294,28 +1289,28 @@ Cohesion: 0.14
 Nodes (13): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleResolution, noEmit, skipLibCheck (+5 more)
 
 ### Community 152 - "ratings.test.ts cluster"
-Cohesion: 0.24
-Nodes (12): as(), ctx(), del(), get(), list(), Loose, makeRecipe(), mk() (+4 more)
+Cohesion: 0.25
+Nodes (6): exportHref(), preview(), stage(), view(), wrap(), ExportPanel()
 
 ### Community 153 - "Notes.tsx cluster"
-Cohesion: 0.25
-Nodes (8): failureKey(), counterAnnouncement, noteErrorFor(), NoteErrorKey, noteReason(), noteError(), Notes(), T
+Cohesion: 0.10
+Nodes (18): start(), failureKey(), counterAnnouncement, noteErrorFor(), NoteErrorKey, noteReason(), Note, noteError() (+10 more)
 
 ### Community 154 - "access.test.ts cluster"
-Cohesion: 0.14
-Nodes (11): ActorName, actors, admin, compare, LinkName, other, owner, SHORT (+3 more)
+Cohesion: 0.13
+Nodes (12): ActorName, actors, admin, compare, LinkName, other, owner, SHORT (+4 more)
 
 ### Community 155 - "export-sizes.ts cluster"
-Cohesion: 0.06
-Nodes (30): listBackupFiles(), apply(), env, get(), registry, stage(), state, centralRecord() (+22 more)
+Cohesion: 0.04
+Nodes (60): BackupExportError, BackupForbiddenError, listBackupFiles(), get(), env, get(), registry, state (+52 more)
 
 ### Community 156 - "render-abuse.docker.test.ts cluster"
 Cohesion: 0.18
 Nodes (7): gzipBomb(), handler(), hit(), hits, html(), opts, resolverCalls
 
 ### Community 157 - "cook-mode.spec.ts cluster"
-Cohesion: 0.19
-Nodes (11): cookBtn(), dialog(), ids, me, openCook(), progress(), test, ids (+3 more)
+Cohesion: 0.36
+Nodes (7): cookBtn(), dialog(), ids, me, openCook(), progress(), test
 
 ### Community 158 - "package.json cluster"
 Cohesion: 0.15
@@ -1330,8 +1325,8 @@ Cohesion: 0.15
 Nodes (12): activeTarget, kind, projectId, sessionId, createdAt, worktreeId, sessions, ses_e81aa0059ffefSjmEmmA6a5x3v (+4 more)
 
 ### Community 161 - "mapping cluster"
-Cohesion: 0.11
-Nodes (19): keep, replace, text, more, proposalOnly, reasonNone, score, summary (+11 more)
+Cohesion: 0.10
+Nodes (20): keep, replace, text, body, summary, confirm, explain, fixHint (+12 more)
 
 ### Community 162 - "0000_snapshot.json cluster"
 Cohesion: 0.15
@@ -1370,8 +1365,8 @@ Cohesion: 0.17
 Nodes (5): axeUser, hydrated(), importUrl(), limited, me
 
 ### Community 171 - "dependencies cluster"
-Cohesion: 0.17
-Nodes (12): dependencies, argon2, better-sqlite3, cheerio, drizzle-orm, next, next-intl, react (+4 more)
+Cohesion: 0.15
+Nodes (13): dependencies, argon2, better-sqlite3, cheerio, drizzle-orm, htmlparser2, next, next-intl (+5 more)
 
 ### Community 172 - "page.tsx cluster"
 Cohesion: 0.36
@@ -1627,7 +1622,7 @@ Nodes (10): visibility, visibility, legend, nowPrivate, nowShared, private, priv
 
 ### Community 235 - "checkConstraints cluster"
 Cohesion: 0.05
-Nodes (36): Carryover Schedule (from v0.4.2-carryover.md; decision per item), Cut order (Release Plan: "Never cut ... backup/restore"; nothing in slice B is cuttable), Definition of Done (RELEASE_PLAN) plus milestone acceptance, Development Tasks, Gate Sequence (per slice; TASK_ASSIGNMENTS Per-slice workflow and the v1.0 Gate row), One rule per topic (every other sentence in this file follows these), Open Questions / Spec Gaps (resolve before or during the noted task), Owner Decisions Needed (Q index) (+28 more)
+Nodes (37): Carryover Schedule (from v0.4.2-carryover.md; decision per item), Cut order (Release Plan: "Never cut ... backup/restore"; nothing in slice B is cuttable), Definition of Done (RELEASE_PLAN) plus milestone acceptance, Development Tasks, Gate Sequence (per slice; TASK_ASSIGNMENTS Per-slice workflow and the v1.0 Gate row), One rule per topic (every other sentence in this file follows these), Open Questions / Spec Gaps (resolve before or during the noted task), Owner Decisions Needed (Q index) (+29 more)
 
 ### Community 236 - "photo_one_cover_uq cluster"
 Cohesion: 0.20
@@ -1738,8 +1733,8 @@ Cohesion: 0.22
 Nodes (9): any, chip, empty, legend, option, optionLabel, remove, unratedHidden (+1 more)
 
 ### Community 263 - "session_user_id_user_id_fk cluster"
-Cohesion: 0.22
-Nodes (9): session_user_id_user_id_fk, foreignKeys, columnsFrom, columnsTo, name, onDelete, onUpdate, tableFrom (+1 more)
+Cohesion: 0.14
+Nodes (14): session_user_id_user_id_fk, checkConstraints, compositePrimaryKeys, foreignKeys, name, uniqueConstraints, columnsFrom, columnsTo (+6 more)
 
 ### Community 264 - "session_expires_at_idx cluster"
 Cohesion: 0.22
@@ -1791,7 +1786,7 @@ Nodes (9): ingredient_recipe_id_idx, ingredient_section_position_uq, indexes, co
 
 ### Community 276 - "note_recipe_id_idx cluster"
 Cohesion: 0.22
-Nodes (9): note_recipe_id_idx, note_user_id_idx, indexes, columns, isUnique, name, columns, isUnique (+1 more)
+Nodes (6): clone(), Loose, make(), mk(), setup(), SHARE
 
 ### Community 277 - "check-seccomp.mjs cluster"
 Cohesion: 0.31
@@ -1866,8 +1861,8 @@ Cohesion: 0.06
 Nodes (30): Active Directory Attack Chain Playbook, Advanced Active Directory Attacks, 🚀 Advanced Capabilities, Cloud & Infrastructure Assessment, Cloud-Native Attack Techniques, 🚨 Critical Rules You Must Follow, Engagement Rules, Ethical Standards (+22 more)
 
 ### Community 295 - "import_job_user_id_user_id_fk cluster"
-Cohesion: 0.11
-Nodes (24): bad(), commonFolderPrefix(), displayEntryName(), findEocd(), inflateRange(), isAllowedEntryName(), isIgnorableEntry(), OpenedZip (+16 more)
+Cohesion: 0.32
+Nodes (4): factor(), me, open(), scaleGroup()
 
 ### Community 296 - "import_job_recipe_id_recipe_id_fk cluster"
 Cohesion: 0.07
@@ -1894,12 +1889,12 @@ Cohesion: 0.07
 Nodes (29): 🚀 Advanced Capabilities, ArchitectUX Agent Personality, Bridge PM and Development, Create Developer-Ready Foundations, 🚨 Critical Rules You Must Follow, CSS Architecture Mastery, CSS Design System Foundation, Developer Experience (+21 more)
 
 ### Community 302 - "import.spec.ts cluster"
-Cohesion: 0.29
-Nodes (4): hydrated(), importUrl(), me, PNG
+Cohesion: 0.33
+Nodes (3): hydrated(), importUrl(), me
 
 ### Community 303 - "units.spec.ts cluster"
 Cohesion: 0.05
-Nodes (29): me, open(), widths, me, openEditor(), firstRow(), me, openEditor() (+21 more)
+Nodes (39): ids, me, open(), me, open(), widths, me, openEditor() (+31 more)
 
 ### Community 304 - "hostile-javascript-image.expected.json cluster"
 Cohesion: 0.25
@@ -1931,7 +1926,7 @@ Nodes (6): class, expected, view, ingredients, note, steps
 
 ### Community 311 - "preview cluster"
 Cohesion: 0.29
-Nodes (7): preview, heading, invalidIntro, invalidItem, noColumns, skip, summary
+Nodes (4): ids, ING_COL_PX, me, WIDTHS
 
 ### Community 312 - "state cluster"
 Cohesion: 0.29
@@ -1983,11 +1978,11 @@ Nodes (29): 🚀 Advanced Capabilities, Advanced Secure Code Review, Application
 
 ### Community 324 - "display_primary cluster"
 Cohesion: 0.05
-Nodes (38): display_primary, metric_unit, name, note, raw_text, us_qty_max, autoincrement, default (+30 more)
+Nodes (38): display_primary, metric_unit, name, note, raw_text, section_id, autoincrement, default (+30 more)
 
 ### Community 325 - "is_cover cluster"
 Cohesion: 0.29
-Nodes (7): is_cover, autoincrement, default, name, notNull, primaryKey, type
+Nodes (7): position, autoincrement, default, name, notNull, primaryKey, type
 
 ### Community 326 - "position cluster"
 Cohesion: 0.07
@@ -1995,7 +1990,7 @@ Nodes (29): 🚀 Advanced Capabilities, Advocacy Ethics, Community Building & En
 
 ### Community 327 - "display_primary cluster"
 Cohesion: 0.29
-Nodes (7): display_primary, autoincrement, default, name, notNull, primaryKey, type
+Nodes (7): position, autoincrement, default, name, notNull, primaryKey, type
 
 ### Community 328 - "display_primary cluster"
 Cohesion: 0.29
@@ -2082,12 +2077,12 @@ Cohesion: 0.33
 Nodes (6): password_hash, autoincrement, name, notNull, primaryKey, type
 
 ### Community 349 - "created_at cluster"
-Cohesion: 0.33
-Nodes (6): created_at, autoincrement, name, notNull, primaryKey, type
+Cohesion: 0.29
+Nodes (7): status, autoincrement, default, name, notNull, primaryKey, type
 
 ### Community 350 - "used_at cluster"
-Cohesion: 0.33
-Nodes (6): used_at, autoincrement, name, notNull, primaryKey, type
+Cohesion: 0.29
+Nodes (7): note_body_len_chk, note_shared_chk, name, value, checkConstraints, name, value
 
 ### Community 351 - "metric_qty cluster"
 Cohesion: 0.33
@@ -2330,16 +2325,16 @@ Cohesion: 0.33
 Nodes (6): portion_label, autoincrement, name, notNull, primaryKey, type
 
 ### Community 411 - "section_id cluster"
-Cohesion: 0.33
-Nodes (6): section_id, autoincrement, name, notNull, primaryKey, type
+Cohesion: 0.29
+Nodes (7): status, autoincrement, default, name, notNull, primaryKey, type
 
 ### Community 412 - "split_group_id cluster"
 Cohesion: 0.33
 Nodes (6): split_group_id, autoincrement, name, notNull, primaryKey, type
 
 ### Community 413 - "url cluster"
-Cohesion: 0.33
-Nodes (6): url, autoincrement, name, notNull, primaryKey, type
+Cohesion: 0.40
+Nodes (4): alice, bob, card(), main()
 
 ### Community 414 - "us_unit cluster"
 Cohesion: 0.33
@@ -2347,7 +2342,7 @@ Nodes (6): us_unit, autoincrement, name, notNull, primaryKey, type
 
 ### Community 415 - "user_id cluster"
 Cohesion: 0.33
-Nodes (6): user_id, autoincrement, name, notNull, primaryKey, type
+Nodes (6): more, proposalOnly, reasonNone, score, summary, details
 
 ### Community 416 - "width cluster"
 Cohesion: 0.08
@@ -2439,7 +2434,7 @@ Nodes (6): portion_label, autoincrement, name, notNull, primaryKey, type
 
 ### Community 438 - "section_id cluster"
 Cohesion: 0.33
-Nodes (6): section_id, autoincrement, name, notNull, primaryKey, type
+Nodes (6): expires_at, autoincrement, name, notNull, primaryKey, type
 
 ### Community 439 - "split_group_id cluster"
 Cohesion: 0.09
@@ -2447,11 +2442,11 @@ Nodes (22): 10. Proxy exclusion and CSRF, 11. Export limiter, one in flight, log
 
 ### Community 440 - "url cluster"
 Cohesion: 0.33
-Nodes (6): url, autoincrement, name, notNull, primaryKey, type
+Nodes (6): method, autoincrement, name, notNull, primaryKey, type
 
 ### Community 441 - "us_unit cluster"
 Cohesion: 0.33
-Nodes (6): us_unit, autoincrement, name, notNull, primaryKey, type
+Nodes (6): raw_html_path, autoincrement, name, notNull, primaryKey, type
 
 ### Community 442 - "user_id cluster"
 Cohesion: 0.09
@@ -2471,11 +2466,11 @@ Nodes (20): 0. Findings that change the plan (read first), 10. Explanation text 
 
 ### Community 446 - "name cluster"
 Cohesion: 0.33
-Nodes (6): name, autoincrement, name, notNull, primaryKey, type
+Nodes (6): us_qty_max, autoincrement, name, notNull, primaryKey, type
 
 ### Community 447 - "raw_text cluster"
 Cohesion: 0.33
-Nodes (6): raw_text, autoincrement, name, notNull, primaryKey, type
+Nodes (6): group_label, autoincrement, name, notNull, primaryKey, type
 
 ### Community 448 - "updated_at cluster"
 Cohesion: 0.10
@@ -2522,8 +2517,8 @@ Cohesion: 0.11
 Nodes (18): 🚀 Advanced Capabilities, Authorization at Scale, 🚨 Critical Rules You Must Follow, Enterprise SSO + SCIM: What "SAML Support" Actually Means, Identity & Access Engineer, Identity Operations, 🔄 Learning & Memory, Multi-Tenant Authorization: Isolation Below the Application (+10 more)
 
 ### Community 459 - "package.json cluster"
-Cohesion: 0.33
-Nodes (5): engines, node, name, private, version
+Cohesion: 0.25
+Nodes (7): engines, node, name, overrides, cross-spawn, private, version
 
 ### Community 460 - "grid-editor-save.spec.ts cluster"
 Cohesion: 0.11
@@ -2758,8 +2753,8 @@ Cohesion: 0.12
 Nodes (16): Checked and clean, F1 (Medium) Budget undercounts per-mention work; about 300 ms per call at maximum input, F2 (Medium) Quadratic regex in `ingredient-parser.ts` `clean()`, reachable from `ingredientsFromLines` and paste, F3 (Medium) Wall-clock assertions are flaky, F4 (Low) Warning cap silently drops warning codes, F5 (Low) Plain-object lookup `IRREGULAR[w]` in `singularize`, F6 (Low) Caller-controlled budget is not clamped, F7 (Low) Lone surrogates from slicing (+8 more)
 
 ### Community 543 - "Community 543"
-Cohesion: 0.17
-Nodes (11): deactivateUser(), deleteUser(), RecipeChoice, listPhotoPathsByOwner(), DeactivateResult, deactivateUserGuarded(), deleteUserGuarded(), Loose (+3 more)
+Cohesion: 0.33
+Nodes (6): metric_unit, autoincrement, name, notNull, primaryKey, type
 
 ### Community 544 - "Community 544"
 Cohesion: 0.12
@@ -2782,8 +2777,8 @@ Cohesion: 0.13
 Nodes (14): Acceptance criterion 3, literally (production container, no e2e), Caddy profile with restore (`--profile caddy`, `SITE_ADDRESS=localhost`, `TRUSTED_PROXIES=172.32.0.10`, app port not published; internal CA, `-k`), Claims checked against what I measured, Cleanup, Commands and results (all run by me, clone at `b4a779c`), Conditions for the tag, Hostile input and version mismatch (member session on A, production container), Memory (`docker update --memory=1g --memory-swap=1g` on instance B, then a restore) (+6 more)
 
 ### Community 549 - "Community 549"
-Cohesion: 0.27
-Nodes (10): omitMissingPhotos(), fail(), GET(), querySchema, isInside(), realPathInside(), resolveUploadPath(), acquireExport() (+2 more)
+Cohesion: 0.33
+Nodes (6): split_group_id, autoincrement, name, notNull, primaryKey, type
 
 ### Community 550 - "Community 550"
 Cohesion: 0.14
@@ -2794,8 +2789,8 @@ Cohesion: 0.14
 Nodes (13): Acceptance criteria, Evidence (all run by me), Evidence (all run by me), Judgements on the known issues, Non-blocking findings, Previously reported findings: status, Prior claims re-verified, Re-run 2 (post-fix gate) (+5 more)
 
 ### Community 552 - "Community 552"
-Cohesion: 0.25
-Nodes (11): stateKey(), ICON, LEVEL_BOX, MappingBadge(), MappingPanel(), MappingPanelProps, MappingPreview(), previewCounts() (+3 more)
+Cohesion: 0.33
+Nodes (6): us_qty, autoincrement, name, notNull, primaryKey, type
 
 ### Community 553 - "Community 553"
 Cohesion: 0.14
@@ -2834,8 +2829,8 @@ Cohesion: 0.15
 Nodes (12): Carryover, DoS review, F1 detail (High, fixed), F2 detail (Medium, fixed), F3 detail (Low, open), Files touched in this checkpoint, Negative control (recorded once, then restored), Review results by check (+4 more)
 
 ### Community 562 - "Community 562"
-Cohesion: 0.22
-Nodes (5): MAPPER_FILES, MAPPER_PATTERNS, pattern(), MappingWarning, Warnings
+Cohesion: 0.33
+Nodes (6): us_qty_max, autoincrement, name, notNull, primaryKey, type
 
 ### Community 563 - "Community 563"
 Cohesion: 0.15
@@ -2854,8 +2849,8 @@ Cohesion: 0.15
 Nodes (12): 1. Domain Discovery, 2. Domain Modeling Guidance, 3. Architecture Selection, 4. Dependency & Boundary Rules, 5. Quality Attribute Analysis, 📋 Architecture Decision Record Template, 💬 Communication Style, 🔧 Critical Rules (+4 more)
 
 ### Community 567 - "Community 567"
-Cohesion: 0.28
-Nodes (7): completeMeasures(), IngredientSides, storeRounded(), base, conv(), deriveAlternate(), usVolumeFor()
+Cohesion: 0.33
+Nodes (6): user_id, autoincrement, name, notNull, primaryKey, type
 
 ### Community 568 - "Community 568"
 Cohesion: 0.17
@@ -2872,10 +2867,6 @@ Nodes (11): Acceptance criterion: "recreate the sample grid from scratch using o
 ### Community 571 - "Community 571"
 Cohesion: 0.17
 Nodes (11): Baseline, Next guides check, Open issues, Pinned e2e, Seams found, Spike 1: `public:ip` limiter in `proxy.ts` (G5, Q4), Spike 2: print measurement (G11), Spike 3: stored zip (G14) (+3 more)
-
-### Community 572 - "Community 572"
-Cohesion: 0.32
-Nodes (10): COUNT_GRID, finish(), Grid, Rounded, roundMeasure(), roundMetric(), roundUs(), snap() (+2 more)
 
 ### Community 573 - "Community 573"
 Cohesion: 0.18
@@ -2912,10 +2903,6 @@ Nodes (10): 🔴 Blockers (Must Fix), Code Reviewer Agent, 💬 Communication St
 ### Community 581 - "Community 581"
 Cohesion: 0.18
 Nodes (10): agents, commit_sha, digest, mode, source, claude-code, mistral-vibe, skills (+2 more)
-
-### Community 582 - "Community 582"
-Cohesion: 0.25
-Nodes (7): DENSITY_IDS, DensityRow, Entry, findDensity(), nameTokens(), TABLE, TRAILING
 
 ### Community 583 - "Community 583"
 Cohesion: 0.20
@@ -2960,10 +2947,6 @@ Nodes (8): Cellar — Release Plan, Definition of Done (every milestone), Depend
 ### Community 593 - "Community 593"
 Cohesion: 0.22
 Nodes (8): 1. Unverified, 2. Decisions needed, 3. Known limitations and debt, 3b. Code review minors (deferred), 4. `npm audit`: T0 baseline compared with the v0.3.0 state, 5. Deferred to later slices, Cellar — Open Topics Carried Past v0.3.0, Status after v0.3.1
-
-### Community 594 - "Community 594"
-Cohesion: 0.44
-Nodes (7): factorFromServings(), IngredientMeasures, normalizeFactor(), ScaledIngredient, scaleIngredient(), scaleMeasure(), s()
 
 ### Community 595 - "Community 595"
 Cohesion: 0.25
@@ -3041,10 +3024,6 @@ Nodes (6): recipe_id, autoincrement, name, notNull, primaryKey, type
 Cohesion: 0.33
 Nodes (6): metric_qty, autoincrement, name, notNull, primaryKey, type
 
-### Community 614 - "Community 614"
-Cohesion: 0.33
-Nodes (6): recipe_id, autoincrement, name, notNull, primaryKey, type
-
 ### Community 615 - "Community 615"
 Cohesion: 0.33
 Nodes (6): us_qty, autoincrement, name, notNull, primaryKey, type
@@ -3060,10 +3039,6 @@ Nodes (6): recipe_id, autoincrement, name, notNull, primaryKey, type
 ### Community 618 - "Community 618"
 Cohesion: 0.33
 Nodes (6): group_label, autoincrement, name, notNull, primaryKey, type
-
-### Community 619 - "Community 619"
-Cohesion: 0.33
-Nodes (6): recipe_id, autoincrement, name, notNull, primaryKey, type
 
 ### Community 620 - "Community 620"
 Cohesion: 0.33
@@ -3090,8 +3065,8 @@ Cohesion: 0.50
 Nodes (4): envNames(), NOT_FORWARDED_BY_COMPOSE, NOT_OPERATOR_INPUTS, read()
 
 ### Community 626 - "Community 626"
-Cohesion: 0.50
-Nodes (3): Code review residuals (v1.0), Open owner decisions from the security review, v1.0 carryover
+Cohesion: 0.33
+Nodes (5): Code review residuals (v1.0), Deferred and not tested, Gate findings (T18, tree c0b56b7), Open owner decisions from the security review, v1.0 carryover
 
 ### Community 627 - "Community 627"
 Cohesion: 0.50
@@ -3102,7 +3077,7 @@ Nodes (3): Excluded (project-created), Third-Party Agents, Third-Party Notice
   CLAUDE.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **7049 isolated node(s):** `config`, `withNextIntl`, `nextConfig`, `target`, `lib` (+7044 more)
+- **7065 isolated node(s):** `config`, `target`, `lib`, `allowJs`, `skipLibCheck` (+7060 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -3111,15 +3086,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `CLAUDE.md` and `Cellar README`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `SAMPLE_SKILLET_COOKIES` connect `state.ts cluster` to `connection.ts cluster`, `service.ts cluster`, `helpers.ts cluster`, `getDb() cluster`, `recipes.ts cluster`, `notes.test.ts cluster`, `useRowActions.tsx cluster`, `GridEditor.tsx cluster`, `samples.ts cluster`, `ratings.test.ts cluster`, `map-types.ts cluster`, `grid-editor-keyboard.spec.ts cluster`, `Community 543`, `mapper-corpus.ts cluster`, `photos.test.ts cluster`, `CookMode.tsx cluster`, `doc() cluster`, `en.json cluster`, `import-mapping.spec.ts cluster`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `SAMPLE_SKILLET_COOKIES` connect `grid-editor-keyboard.spec.ts cluster` to `service.ts cluster`, `mapper-corpus.ts cluster`, `recipes.ts cluster`, `getDb() cluster`, `photos.test.ts cluster`, `state.ts cluster`, `CookMode.tsx cluster`, `doc() cluster`, `ReviewForm.mapping.test.tsx cluster`, `notes.test.ts cluster`, `useRowActions.tsx cluster`, `note_recipe_id_idx cluster`, `GridEditor.tsx cluster`, `import-mapping.spec.ts cluster`, `Notes.tsx cluster`, `share-state.ts cluster`, `map-types.ts cluster`, `form-model.ts cluster`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Why does `import` connect `import cluster` to `progress cluster`, `en.json cluster`, `warning cluster`, `errors cluster`, `review cluster`?**
   _High betweenness centrality (0.007) - this node is a cross-community bridge._
-- **Why does `rating` connect `rating cluster` to `en.json cluster`, `errors cluster`, `filter cluster`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
-- **What connects `config`, `withNextIntl`, `nextConfig` to the rest of the system?**
-  _7051 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Db` connect `connection.ts cluster` to `service.ts cluster`, `restore-route.test.ts cluster`, `service.ts cluster`, `notes-schema.test.ts cluster`, `getDb() cluster`, `recipes.ts cluster`, `photos.test.ts cluster`, `notes.test.ts cluster`, `schema.ts cluster`, `note_recipe_id_idx cluster`, `route.ts cluster`, `export-sizes.ts cluster`, `search-schema.test.ts cluster`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **What connects `config`, `target`, `lib` to the rest of the system?**
+  _7067 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `connection.ts cluster` be split into smaller, more focused modules?**
-  _Cohesion score 0.039962210675484174 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.045918966529653556 - nodes in this community are weakly interconnected._
 - **Should `service.ts cluster` be split into smaller, more focused modules?**
-  _Cohesion score 0.05643513789581205 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03784798248357835 - nodes in this community are weakly interconnected._
